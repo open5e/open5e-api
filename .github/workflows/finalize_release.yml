@@ -1,49 +1,68 @@
 name: Finalize Release
 
+# Runs on the push to main rather than on the release PR closing. The merge-back
+# job needs RELEASE_APP_PRIVATE_KEY from the `release` environment, which only
+# allows main and staging; a pull_request run's ref is refs/pull/<n>/merge.
 on:
-  pull_request:
-    types: [closed]
+  push:
     branches:
       - main
 
-permissions:
-  contents: write
-
 jobs:
-  publish-release:
-    if: >
-      github.event.pull_request.merged == true &&
-      github.event.pull_request.head.ref == 'staging' &&
-      startsWith(github.event.pull_request.title, 'Release v')
+  find-release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
-      - name: Extract version from PR title
+      - name: Find the release PR for this push
         id: version
         env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          version="$(echo "$PR_TITLE" | sed -E 's/^Release[[:space:]]+(v[0-9]+\.[0-9]+\.[0-9]+).*$/\1/')"
-          if [[ "$version" != v* ]]; then
-            echo "::error::Could not parse version from PR title: $PR_TITLE"
-            exit 1
+          # The commit-to-PR association can lag the push by a few seconds.
+          for attempt in 1 2 3 4 5; do
+            pr_title="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" \
+              --jq '.[] | select(.merged_at != null and .base.ref == "main" and .head.ref == "staging" and (.title | test("^Release v[0-9]+\\.[0-9]+\\.[0-9]+$"))) | .title' \
+              | head -n1)"
+            [[ -n "$pr_title" ]] && break
+            sleep 10
+          done
+
+          if [[ -z "$pr_title" ]]; then
+            echo "Push to main is not a release PR merge; nothing to finalize."
+            exit 0
           fi
+
+          version="${pr_title#Release }"
+          echo "Finalizing ${version} from \"${pr_title}\""
           echo "version=${version}" >> "$GITHUB_OUTPUT"
 
+  publish-release:
+    needs: find-release
+    if: needs.find-release.outputs.version != ''
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
       - name: Require merge commit
         env:
           GH_TOKEN: ${{ github.token }}
-          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          VERSION: ${{ needs.find-release.outputs.version }}
         run: |
-          parents="$(gh api repos/${GITHUB_REPOSITORY}/commits/${MERGE_SHA} --jq '.parents | length')"
+          parents="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}" --jq '.parents | length')"
           if [[ "$parents" -lt 2 ]]; then
-            echo "::error::Release PR was not merged as a merge commit (found ${parents} parent(s), need 2). Tag ${{ steps.version.outputs.version }} was NOT marked latest — fix the merge method and finalize manually."
+            echo "::error::Release PR was not merged as a merge commit (found ${parents} parent(s), need 2). Tag ${VERSION} was NOT marked latest — fix the merge method and finalize manually."
             exit 1
           fi
 
       - name: Mark release as published (clear prerelease flag)
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.version.outputs.version }}
+          VERSION: ${{ needs.find-release.outputs.version }}
         run: |
           gh release edit "$VERSION" \
             --repo "${{ github.repository }}" \
