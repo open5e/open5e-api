@@ -22,21 +22,54 @@ jobs:
         with:
           fetch-depth: 0  # git describe needs the tags.
       - name: Login to GHCR
-        uses: docker/login-action@v2
+        uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Set image tags and release
         run: |
-          echo "RELEASE_ID=$(git describe --tags --always)" >> $GITHUB_ENV
+          IMAGE=ghcr.io/open5e/open5e-api
+          release_id="$(git describe --tags --always)"
+          # Every build is also tagged with its commit, so a release can
+          # promote the exact image that was tested on beta.
+          tags="${IMAGE}:sha-${GITHUB_SHA}"
 
           if [[ $GITHUB_REF == refs/heads/main ]]; then
-            echo "IMAGE_TAGS=ghcr.io/open5e/open5e-api:latest" >> $GITHUB_ENV
+            tags="${tags},${IMAGE}:latest"
+            # A release PR merges staging into main, and the release workflow
+            # tags that staging commit. Only add the version tag if main is
+            # exactly that commit's tree.
+            release_tag="$(git tag --points-at HEAD^2 --list 'v[0-9]*.[0-9]*.[0-9]*' 2>/dev/null | sort -V | tail -n1)"
+            if [[ -n "$release_tag" ]] && git diff --quiet "$release_tag" HEAD; then
+              tags="${tags},${IMAGE}:${release_tag}"
+              release_id="$release_tag"
+              release_image="${IMAGE}:sha-$(git rev-list -n1 "$release_tag")"
+              if docker buildx imagetools inspect "$release_image" > /dev/null 2>&1; then
+                echo "PROMOTE_FROM=${release_image}" >> $GITHUB_ENV
+              else
+                echo "::warning::No staging image for ${release_tag}; building it from main instead."
+              fi
+            elif [[ -n "$release_tag" ]]; then
+              echo "::warning::main does not match ${release_tag}, so the image is not tagged ${release_tag}."
+            fi
           elif [[ $GITHUB_REF == refs/heads/staging ]]; then
-            echo "IMAGE_TAGS=ghcr.io/open5e/open5e-api:beta" >> $GITHUB_ENV
+            tags="${tags},${IMAGE}:beta"
           fi
+
+          echo "RELEASE_ID=${release_id}" >> $GITHUB_ENV
+          echo "IMAGE_TAGS=${tags}" >> $GITHUB_ENV
+      - name: Promote release image
+        if: env.PROMOTE_FROM != ''
+        run: |
+          args=()
+          for tag in ${IMAGE_TAGS//,/ }; do
+            args+=(--tag "$tag")
+          done
+          echo "Promoting ${PROMOTE_FROM} to ${IMAGE_TAGS}"
+          docker buildx imagetools create "${args[@]}" "$PROMOTE_FROM"
       - name: Build and push
+        if: env.PROMOTE_FROM == ''
         uses: docker/build-push-action@v7
         with:
           push: true
