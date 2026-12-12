@@ -945,24 +945,6 @@ def get_distance_and_unit_from_range_text(spell):
 
     print ("Could not parse {}".format(spell.range_text))
 
-def get_alignment(v1_obj):
-    if v1_obj.alignment == "":
-        return "chaotic evil"
-    ce = ['aboleth-thrall-a5e','abominable-snowman-a5e','accursed-guardian-naga-a5e']
-    if v1_obj.slug in ce:
-        return "chaotic evil"
-    if v1_obj.document.slug != 'menagerie':
-        if v1_obj.alignment == "":
-            return get_alignment_from_doppelganger(v1_obj)
-    if v1_obj.document.slug == 'menagerie':
-        return "chaotic evil"
-    return v1_obj.alignment
-
-def get_alignment_from_doppelganger(v1_obj):
-    srd_equivalent_key = "srd_{}".format(slugify(v1_obj.name))
-    d = v2_models.Creature.objects.get(key=srd_equivalent_key)
-    return d.alignment
-
 def get_passive_perception(v1_obj):
     if v1_obj.slug == "phoenixborn-sorcerer":
         return 12
