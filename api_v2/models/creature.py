@@ -62,7 +62,9 @@ class Creature(Object, HasDescription, HasAbilities, HasSenses, HasLanguage, Has
 
     alignment = models.CharField(
         max_length=100,
-        help_text='The creature\'s allowed alignments.'
+        blank=True,
+        null=True,
+        help_text='The creature\'s allowed alignments. Null if the source does not give one.'
     )
 
 

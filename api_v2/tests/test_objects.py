@@ -162,6 +162,33 @@ class TestExactFilters:
             f"{endpoint}?{field}={value} returned {[r[field] for r in results['results']]}"
 
 
+class TestCreatureAlignments:
+    """a5e-mm and bfrd stat blocks give no alignment, so it must not be a placeholder (#1002)."""
+
+    def _alignments(self, document):
+        results = requests.get(
+            f"{API_BASE}/v2/creatures/?document__key={document}&fields=key,alignment&limit=1000",
+            headers={'Accept': 'application/json'}
+        ).json()['results']
+        return {r['key']: r['alignment'] for r in results}
+
+    @pytest.mark.parametrize('document', ['a5e-mm', 'bfrd'])
+    def test_no_placeholder_alignment(self, document):
+        alignments = self._alignments(document)
+        assert alignments
+        assert set(alignments.values()) != {'chaotic evil'}
+
+    @pytest.mark.parametrize('key,alignment', [
+        ('a5e-mm_balor', 'chaotic evil'),
+        ('a5e-mm_imp', 'lawful evil'),
+        ('a5e-mm_unicorn', 'good'),
+        ('a5e-mm_commoner', None),
+        ('bfrd_aboleth', None),
+    ])
+    def test_alignment(self, key, alignment):
+        assert self._alignments(key.split('_')[0])[key] == alignment
+
+
 class TestObjects:
 
     def _verify(self, endpoint: str, transformer: Callable[[dict], None] = None):
