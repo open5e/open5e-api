@@ -178,7 +178,20 @@ docker-compose up
 
 ## Docker
 
-With docker installed, you can build the project with provided Dockerfile
+Prebuilt images are published to GitHub Container Registry:
+
+```bash
+docker pull ghcr.io/open5e/open5e-api:latest
+```
+
+| Tag | Image |
+| --- | --- |
+| `latest` | What api.open5e.com runs. |
+| `vX.Y.Z`, e.g. `v2.4.0` | A release. Use one of these to pin a version. |
+| `beta` | What api-beta.open5e.com runs, built from `staging`. |
+| `sha-<commit>` | The build of one commit. |
+
+The container serves on port 8888. With docker installed, you can also build the project with provided Dockerfile
 
 ```bash
 docker build

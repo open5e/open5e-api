@@ -138,23 +138,18 @@ jobs:
             echo "Version files already at ${VERSION}"
           else
             git commit -m "Bump version to ${VERSION}"
-            git push origin staging
           fi
-
-      - name: Resolve staging ref
-        id: refs
-        run: |
-          staging_sha="$(git rev-parse origin/staging)"
-          echo "staging_sha=${staging_sha}" >> "$GITHUB_OUTPUT"
-          echo "Release target: origin/staging @ ${staging_sha}"
 
       - name: Create release tag on staging
         env:
           TAG: ${{ steps.version.outputs.tag }}
-          STAGING_SHA: ${{ steps.refs.outputs.staging_sha }}
         run: |
-          git tag -a "$TAG" -m "Release $TAG" "$STAGING_SHA"
-          git push origin "$TAG"
+          # Push the bump commit and its tag together, so the staging build of
+          # that commit sees the tag. Its image reports $TAG on /health, and is
+          # the image Build and deploy promotes to production.
+          git tag -a "$TAG" -m "Release $TAG"
+          echo "Release target: staging @ $(git rev-parse HEAD)"
+          git push --atomic origin staging "$TAG"
 
       - name: Create prerelease
         env:
