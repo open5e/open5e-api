@@ -188,7 +188,11 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "1d6",
-      "damage_types": [],
+      "damage_types": [
+        "slashing",
+        "piercing",
+        "bludgeoning"
+      ],
       "duration": "1 hour",
       "shape_type": null,
       "shape_size": null,
@@ -384,7 +388,9 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
-      "damage_types": [],
+      "damage_types": [
+        "force"
+      ],
       "duration": "1 minute",
       "shape_type": null,
       "shape_size": null,
@@ -440,7 +446,7 @@
     "pk": "srd-2024_antimagic-field",
     "fields": {
       "name": "Antimagic Field",
-      "desc": "An aura of antimagic surrounds you in 10-foot Emanation. No one can cast spells, take Magic actions, or create other magical effects inside the aura, and those things can't target or otherwise affect anything inside it. Magical properties of magic items don't work inside the aura or on anything inside it. Areas of effect created by spells or other magic can't extend into the aura, and no one can teleport into or out of it or use planar travel there. Portals close temporarily while in the aura. Ongoing spells, except those cast by an Artifact or a deity, are suppressed in the area. While an effect is suppressed, it doesn't function, but the time it spends suppressed counts against its duration.",
+      "desc": "An aura of antimagic surrounds you in 10-foot Emanation. No one can cast spells, take Magic actions, or create other magical effects inside the aura, and those things can't target or otherwise affect anything inside it. Magical properties of magic items don't work inside the aura or on anything inside it. Areas of effect created by spells or other magic can't extend into the aura, and no one can teleport into or out of it or use planar travel there. Portals close temporarily while in the aura. Ongoing spells, except those cast by an Artifact or a deity, are suppressed in the area. While an effect is suppressed, it doesn't function, but the time it spends suppressed counts against its duration.\n\nDispel Magic has no effect on the aura, and the auras created by different Antimagic Field spells don't nullify each other.",
       "document": "srd-2024",
       "level": 8,
       "school": "abjuration",
@@ -578,8 +584,11 @@
       "target_count": 1,
       "saving_throw_ability": "",
       "attack_roll": false,
-      "damage_roll": "",
-      "damage_types": [],
+      "damage_roll": "5d8",
+      "damage_types": [
+        "force",
+        "bludgeoning"
+      ],
       "duration": "1 minute",
       "shape_type": null,
       "shape_size": null,
@@ -815,9 +824,7 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
-      "damage_types": [
-        "necrotic"
-      ],
+      "damage_types": [],
       "duration": "10 minutes",
       "shape_type": null,
       "shape_size": null,
@@ -1013,7 +1020,7 @@
       "material_cost": null,
       "material_consumed": false,
       "target_count": 1,
-      "saving_throw_ability": "wisdom",
+      "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
       "damage_types": [],
@@ -1522,7 +1529,7 @@
       "document": "srd-2024",
       "level": 6,
       "school": "evocation",
-      "higher_level": "",
+      "higher_level": "One additional bolt leaps from the first target to another target for each spell slot level above 6.",
       "target_type": "creature",
       "range_text": "150 feet",
       "range": 150,
@@ -1536,7 +1543,7 @@
       "material_specified": "three silver pins",
       "material_cost": null,
       "material_consumed": false,
-      "target_count": 1,
+      "target_count": 4,
       "saving_throw_ability": "dexterity",
       "attack_roll": false,
       "damage_roll": "10d8",
@@ -1707,7 +1714,14 @@
       "saving_throw_ability": "",
       "attack_roll": true,
       "damage_roll": "3d8",
-      "damage_types": [],
+      "damage_types": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "poison",
+        "thunder"
+      ],
       "duration": "instantaneous",
       "shape_type": null,
       "shape_size": null,
@@ -1926,7 +1940,7 @@
     "pk": "srd-2024_command",
     "fields": {
       "name": "Command",
-      "desc": "You speak a one-word command to a creature you can see within range. The target must succeed on a Wisdom saving throw or follow the command on its next turn. Choose the command from these options:\n\n- **Drop.** The target drops whatever it is holding and then ends its turn.\n- **Flee.** The target spends its turn moving away from you by the fastest available means.\n- **Grovel.** The target has the Prone condition and then ends its turn.\n- **Halt.** On its turn, the target doesn't move and takes no action or Bonus Action.",
+      "desc": "You speak a one-word command to a creature you can see within range. The target must succeed on a Wisdom saving throw or follow the command on its next turn. Choose the command from these options:\n\n- **Approach.** The target moves toward you by the shortest and most direct route, ending its turn if it moves within 5 feet of you.\n- **Drop.** The target drops whatever it is holding and then ends its turn.\n- **Flee.** The target spends its turn moving away from you by the fastest available means.\n- **Grovel.** The target has the Prone condition and then ends its turn.\n- **Halt.** On its turn, the target doesn't move and takes no action or Bonus Action.",
       "document": "srd-2024",
       "level": 1,
       "school": "enchantment",
@@ -2224,7 +2238,7 @@
       "material_cost": null,
       "material_consumed": false,
       "target_count": 1,
-      "saving_throw_ability": "strength",
+      "saving_throw_ability": "dexterity",
       "attack_roll": false,
       "damage_roll": "3d10",
       "damage_types": [
@@ -2246,7 +2260,7 @@
     "pk": "srd-2024_conjure-celestial",
     "fields": {
       "name": "Conjure Celestial",
-      "desc": "You conjure a spirit from the Upper Planes, which manifests as a pillar of light in a 10-foot-radius, 40-foot-high Cylinder centered on a point within range. For each creature you can see in the Cylinder, choose which of these lights shines on it: Until the spell ends, Bright Light fills the Cylinder, and when you move on your turn, you can also move the Cylinder up to 30 feet. Whenever the Cylinder moves into the space of a creature you can see and whenever a creature you can see enters the Cylinder or ends its turn there, you can bathe it in one of the lights. A creature can be affected by this spell only once per turn.",
+      "desc": "You conjure a spirit from the Upper Planes, which manifests as a pillar of light in a 10-foot-radius, 40-foot-high Cylinder centered on a point within range. For each creature you can see in the Cylinder, choose which of these lights shines on it:\n\n- **Healing Light.** The target regains Hit Points equal to 4d12 plus your spellcasting ability modifier.\n- **Searing Light.** The target makes a Dexterity saving throw, taking 6d12 Radiant damage on a failed save or half as much damage on a successful one.\n\nUntil the spell ends, Bright Light fills the Cylinder, and when you move on your turn, you can also move the Cylinder up to 30 feet. Whenever the Cylinder moves into the space of a creature you can see and whenever a creature you can see enters the Cylinder or ends its turn there, you can bathe it in one of the lights. A creature can be affected by this spell only once per turn.",
       "document": "srd-2024",
       "level": 7,
       "school": "conjuration",
@@ -2265,10 +2279,12 @@
       "material_cost": null,
       "material_consumed": false,
       "target_count": 1,
-      "saving_throw_ability": "",
+      "saving_throw_ability": "dexterity",
       "attack_roll": false,
-      "damage_roll": "",
-      "damage_types": [],
+      "damage_roll": "6d12",
+      "damage_types": [
+        "radiant"
+      ],
       "duration": "10 minutes",
       "shape_type": null,
       "shape_size": null,
@@ -2306,7 +2322,12 @@
       "saving_throw_ability": "dexterity",
       "attack_roll": false,
       "damage_roll": "8d8",
-      "damage_types": [],
+      "damage_types": [
+        "lightning",
+        "thunder",
+        "fire",
+        "cold"
+      ],
       "duration": "10 minutes",
       "shape_type": null,
       "shape_size": null,
@@ -2385,7 +2406,12 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "2d8",
-      "damage_types": [],
+      "damage_types": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning"
+      ],
       "duration": "10 minutes",
       "shape_type": null,
       "shape_size": null,
@@ -2443,7 +2469,7 @@
     "pk": "srd-2024_contact-other-plane",
     "fields": {
       "name": "Contact Other Plane",
-      "desc": "You mentally contact a demigod, the spirit of a longdead sage, or some other knowledgeable entity from another plane. Contacting this otherworldly intelligence can break your mind. When you cast this spell, make a DC 15 Intelligence saving throw. On a successful save, you can ask the entity up to five questions. You must ask your questions before the spell ends. The GM answers each question with one word, such as \"yes,\" \"no,\" \"maybe,\" \"never,\" \"irrelevant,\" or \"unclear\" (if the entity doesn't know the answer to the question). If a one-word answer would be misleading, the GM might instead offer a short phrase as an answer. On a failed save, you take 6d6 Psychic damage and have the Incapacitated condition until you finish a Long Rest. A Greater Restoration spell cast on you ends this effect.",
+      "desc": "You mentally contact a demigod, the spirit of a long-dead sage, or some other knowledgeable entity from another plane. Contacting this otherworldly intelligence can break your mind. When you cast this spell, make a DC 15 Intelligence saving throw. On a successful save, you can ask the entity up to five questions. You must ask your questions before the spell ends. The GM answers each question with one word, such as \"yes,\" \"no,\" \"maybe,\" \"never,\" \"irrelevant,\" or \"unclear\" (if the entity doesn't know the answer to the question). If a one-word answer would be misleading, the GM might instead offer a short phrase as an answer. On a failed save, you take 6d6 Psychic damage and have the Incapacitated condition until you finish a Long Rest. A Greater Restoration spell cast on you ends this effect.",
       "document": "srd-2024",
       "level": 5,
       "school": "divination",
@@ -2622,10 +2648,12 @@
       "material_cost": null,
       "material_consumed": false,
       "target_count": 1,
-      "saving_throw_ability": "",
+      "saving_throw_ability": "strength",
       "attack_roll": false,
-      "damage_roll": "",
-      "damage_types": [],
+      "damage_roll": "2d8",
+      "damage_types": [
+        "bludgeoning"
+      ],
       "duration": "10 minutes",
       "shape_type": null,
       "shape_size": null,
@@ -2786,9 +2814,9 @@
       "damage_roll": "",
       "damage_types": [],
       "duration": "instantaneous",
-      "shape_type": null,
-      "shape_size": null,
-      "shape_size_unit": null,
+      "shape_type": "cube",
+      "shape_size": 30.0,
+      "shape_size_unit": "feet",
       "concentration": false,
       "classes": [
         "srd-2024_cleric",
@@ -3513,7 +3541,7 @@
       "material_cost": null,
       "material_consumed": false,
       "target_count": 1,
-      "saving_throw_ability": "",
+      "saving_throw_ability": "charisma",
       "attack_roll": true,
       "damage_roll": "",
       "damage_types": [],
@@ -3582,7 +3610,7 @@
       "document": "srd-2024",
       "level": 1,
       "school": "enchantment",
-      "higher_level": "",
+      "higher_level": "The damage increases by 1d6 for each spell slot level above 1.",
       "target_type": "creature",
       "range_text": "60 feet",
       "range": 60,
@@ -3919,7 +3947,13 @@
       "saving_throw_ability": "dexterity",
       "attack_roll": false,
       "damage_roll": "3d6",
-      "damage_types": [],
+      "damage_types": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "poison"
+      ],
       "duration": "1 minute",
       "shape_type": "cone",
       "shape_size": 15,
@@ -4762,7 +4796,11 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
-      "damage_types": [],
+      "damage_types": [
+        "radiant",
+        "psychic",
+        "necrotic"
+      ],
       "duration": "instantaneous",
       "shape_type": null,
       "shape_size": null,
@@ -5108,7 +5146,7 @@
     "pk": "srd-2024_flame-strike",
     "fields": {
       "name": "Flame Strike",
-      "desc": "A vertical column of brilliant fire roars down from above. Each creature in a 10-foot-radius, 40-foothigh Cylinder centered on a point within range makes a Dexterity saving throw, taking 5d6 Fire damage and 5d6 Radiant damage on a failed save or half as much damage on a successful one.",
+      "desc": "A vertical column of brilliant fire roars down from above. Each creature in a 10-foot-radius, 40-foot-high Cylinder centered on a point within range makes a Dexterity saving throw, taking 5d6 Fire damage and 5d6 Radiant damage on a failed save or half as much damage on a successful one.",
       "document": "srd-2024",
       "level": 5,
       "school": "evocation",
@@ -5373,7 +5411,8 @@
       "attack_roll": false,
       "damage_roll": "5d10",
       "damage_types": [
-        "necrotic"
+        "necrotic",
+        "radiant"
       ],
       "duration": "1 day",
       "shape_type": null,
@@ -5490,12 +5529,10 @@
       "material_cost": null,
       "material_consumed": false,
       "target_count": 1,
-      "saving_throw_ability": "constitution",
+      "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "10d6",
-      "damage_types": [
-        "cold"
-      ],
+      "damage_types": [],
       "duration": "1 hour",
       "shape_type": "sphere",
       "shape_size": 60,
@@ -5574,12 +5611,10 @@
       "material_cost": null,
       "material_consumed": false,
       "target_count": 1,
-      "saving_throw_ability": "constitution",
+      "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
-      "damage_types": [
-        "slashing"
-      ],
+      "damage_types": [],
       "duration": "1 hour",
       "shape_type": null,
       "shape_size": null,
@@ -5744,7 +5779,11 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
-      "damage_types": [],
+      "damage_types": [
+        "poison",
+        "piercing",
+        "bludgeoning"
+      ],
       "duration": "10 minutes",
       "shape_type": null,
       "shape_size": null,
@@ -5857,10 +5896,16 @@
       "material_cost": null,
       "material_consumed": true,
       "target_count": 1,
-      "saving_throw_ability": "",
+      "saving_throw_ability": "dexterity",
       "attack_roll": false,
-      "damage_roll": "",
-      "damage_types": [],
+      "damage_roll": "5d8",
+      "damage_types": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "thunder"
+      ],
       "duration": "until dispelled or triggered",
       "shape_type": null,
       "shape_size": null,
@@ -5956,7 +6001,7 @@
     "pk": "srd-2024_greater-invisibility",
     "fields": {
       "name": "Greater Invisibility",
-      "desc": "",
+      "desc": "A creature you touch has the Invisible condition until the spell ends.",
       "document": "srd-2024",
       "level": 4,
       "school": "illusion",
@@ -6237,7 +6282,7 @@
     "pk": "srd-2024_hallow",
     "fields": {
       "name": "Hallow",
-      "desc": "You touch a point and infuse an area around it with holy or unholy power. The area can have a radius up to 60 feet, and the spell fails if the radius includes an area already under the effect of Hallow. The affected area has the following effects.\n\n**_Hallowed Ward._** Choose any of these creature types: Aberration, Celestial, Elemental, Fey, Fiend, or Undead. Creatures of the chosen types can't willingly enter the area, and any creature that is possessed by or that has the Charmed or Frightened condition from such creatures isn't possessed, Charmed, or Frightened by them while in the area.\n\n**_Extra Effect._** You bind an extra effect to the area from the list below:\n\n- **_Courage._** Creatures of any types you choose can't gain the Frightened condition while in the area.\n- **_Darkness._** Darkness fills the area. Normal light, as well as magical light created by spells of a level lower than this spell, can't illuminate the area.\n - **_Daylight._** Bright light fills the area. Magical Darkness created by spells of a level lower than this spell can't extinguish the light.\n- **_Peaceful Rest._** Dead bodies interred in the area can't be turned into Undead.\n- **_Extradimensional Interference._** Creatures of any types you choose can't enter or exit the area using teleportation or interplanar travel.\n- **_Fear._** Creatures of any types you choose have the Frightened condition while in the area.\n- **_Silence._** No sound can emanate from within the area, and no sound can reach into it.\n- **_Tongues._** Creatures of any types you choose can communicate with any other creature in the area even if they don't share a common language.\n- **_Vulnerability._** Creatures of any types you choose have Vulnerability to one damage type of your choice while in the area.",
+      "desc": "You touch a point and infuse an area around it with holy or unholy power. The area can have a radius up to 60 feet, and the spell fails if the radius includes an area already under the effect of Hallow. The affected area has the following effects.\n\n**_Hallowed Ward._** Choose any of these creature types: Aberration, Celestial, Elemental, Fey, Fiend, or Undead. Creatures of the chosen types can't willingly enter the area, and any creature that is possessed by or that has the Charmed or Frightened condition from such creatures isn't possessed, Charmed, or Frightened by them while in the area.\n\n**_Extra Effect._** You bind an extra effect to the area from the list below:\n\n- **_Courage._** Creatures of any types you choose can't gain the Frightened condition while in the area.\n- **_Darkness._** Darkness fills the area. Normal light, as well as magical light created by spells of a level lower than this spell, can't illuminate the area.\n- **_Daylight._** Bright light fills the area. Magical Darkness created by spells of a level lower than this spell can't extinguish the light.\n- **_Peaceful Rest._** Dead bodies interred in the area can't be turned into Undead.\n- **_Extradimensional Interference._** Creatures of any types you choose can't enter or exit the area using teleportation or interplanar travel.\n- **_Fear._** Creatures of any types you choose have the Frightened condition while in the area.\n- **_Resistance._** Creatures of any types you choose have Resistance to one damage type of your choice while in the area.\n- **_Silence._** No sound can emanate from within the area, and no sound can reach into it.\n- **_Tongues._** Creatures of any types you choose can communicate with any other creature in the area even if they don't share a common language.\n- **_Vulnerability._** Creatures of any types you choose have Vulnerability to one damage type of your choice while in the area.",
       "document": "srd-2024",
       "level": 5,
       "school": "abjuration",
@@ -6375,7 +6420,7 @@
       "material_cost": null,
       "material_consumed": false,
       "target_count": 1,
-      "saving_throw_ability": "dexterity",
+      "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
       "damage_types": [],
@@ -6577,9 +6622,7 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "2d10",
-      "damage_types": [
-        "poison"
-      ],
+      "damage_types": [],
       "duration": "instantaneous",
       "shape_type": "cube",
       "shape_size": 10,
@@ -6819,7 +6862,7 @@
       "material_cost": null,
       "material_consumed": true,
       "target_count": 1,
-      "saving_throw_ability": "",
+      "saving_throw_ability": "constitution",
       "attack_roll": true,
       "damage_roll": "",
       "damage_types": [],
@@ -7406,7 +7449,7 @@
     "pk": "srd-2024_knock",
     "fields": {
       "name": "Knock",
-      "desc": "A target that is held shut by a mundane lock or that is stuck or barred becomes unlocked, unstuck, or unbarred. If the object has multiple locks, only one of them is unlocked. If the target is held shut by Arcane Lock, that spell is suppressed for 10 minutes, during which time the target can be opened and closed. When you cast the spell, a loud knock, audible up to 300 feet away, emanates from the target.",
+      "desc": "Choose an object that you can see within range. The object can be a door, a box, a chest, a set of manacles, a padlock, or another object that contains a mundane or magical means that prevents access.\n\nA target that is held shut by a mundane lock or that is stuck or barred becomes unlocked, unstuck, or unbarred. If the object has multiple locks, only one of them is unlocked. If the target is held shut by Arcane Lock, that spell is suppressed for 10 minutes, during which time the target can be opened and closed. When you cast the spell, a loud knock, audible up to 300 feet away, emanates from the target.",
       "document": "srd-2024",
       "level": 2,
       "school": "transmutation",
@@ -7993,7 +8036,7 @@
       "material_specified": "",
       "material_cost": null,
       "material_consumed": false,
-      "target_count": 1,
+      "target_count": 3,
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "1d4 + 1",
@@ -8096,7 +8139,7 @@
     "pk": "srd-2024_magnificent-mansion",
     "fields": {
       "name": "Magnificent Mansion",
-      "desc": "You conjure a shimmering door in range that lasts for the duration. The door leads to an extradimensional dwelling and is 5 feet wide and 10 feet tall. You and any creature you designate when you cast the spell can enter the extradimensional dwelling as long as the door remains open. You can open or close it (no action required) if you are within 30 feet of it. While closed, the door is imperceptible. Beyond the door is a magnificent foyer with numerous chambers beyond. The dwelling's atmosphere is clean, fresh, and warm. You can create any floor plan you like for the dwelling, but it can't exceed 50 contiguous 10-foot Cubes. The place is furnished and decorated as you choose. It contains sufficient food to serve a ninecourse banquet for up to 100 people. Furnishings and other objects created by this spell dissipate into smoke if removed from it. A staff of 100 near-transparent servants attends all who enter. You determine the appearance of these servants and their attire. They are invulnerable and obey your commands. Each servant can perform tasks that a human could perform, but they can't attack or take any action that would directly harm another creature. Thus the servants can fetch things, clean, mend, fold clothes, light fires, serve food, pour wine, and so on. The servants can't leave the dwelling. When the spell ends, any creatures or objects left inside the extradimensional space are expelled into the unoccupied spaces nearest to the entrance.",
+      "desc": "You conjure a shimmering door in range that lasts for the duration. The door leads to an extradimensional dwelling and is 5 feet wide and 10 feet tall. You and any creature you designate when you cast the spell can enter the extradimensional dwelling as long as the door remains open. You can open or close it (no action required) if you are within 30 feet of it. While closed, the door is imperceptible. Beyond the door is a magnificent foyer with numerous chambers beyond. The dwelling's atmosphere is clean, fresh, and warm. You can create any floor plan you like for the dwelling, but it can't exceed 50 contiguous 10-foot Cubes. The place is furnished and decorated as you choose. It contains sufficient food to serve a nine-course banquet for up to 100 people. Furnishings and other objects created by this spell dissipate into smoke if removed from it. A staff of 100 near-transparent servants attends all who enter. You determine the appearance of these servants and their attire. They are invulnerable and obey your commands. Each servant can perform tasks that a human could perform, but they can't attack or take any action that would directly harm another creature. Thus the servants can fetch things, clean, mend, fold clothes, light fires, serve food, pour wine, and so on. The servants can't leave the dwelling. When the spell ends, any creatures or objects left inside the extradimensional space are expelled into the unoccupied spaces nearest to the entrance.",
       "document": "srd-2024",
       "level": 7,
       "school": "conjuration",
@@ -8560,9 +8603,7 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
-      "damage_types": [
-        "psychic"
-      ],
+      "damage_types": [],
       "duration": "24 hours",
       "shape_type": null,
       "shape_size": null,
@@ -8862,7 +8903,7 @@
     "pk": "srd-2024_moonbeam",
     "fields": {
       "name": "Moonbeam",
-      "desc": "When the Cylinder appears, each creature in it makes a Constitution saving throw. On a failed save, a creature takes 2d10 Radiant damage, and if the creature is shape-shifted (as a result of the Polymorph spell, for example), it reverts to its true form and can't shape-shift until it leaves the Cylinder. On a successful save, a creature takes half as much damage only. A creature also makes this save when the spell's area moves into its space and when it enters the spell's area or ends its turn there. A creature makes this save only once per turn.",
+      "desc": "A silvery beam of pale light shines down in a 5-foot-radius, 40-foot-high Cylinder centered on a point within range. Until the spell ends, Dim Light fills the Cylinder, and you can take a Magic action on later turns to move the Cylinder up to 60 feet.\n\nWhen the Cylinder appears, each creature in it makes a Constitution saving throw. On a failed save, a creature takes 2d10 Radiant damage, and if the creature is shape-shifted (as a result of the Polymorph spell, for example), it reverts to its true form and can't shape-shift until it leaves the Cylinder. On a successful save, a creature takes half as much damage only. A creature also makes this save when the spell's area moves into its space and when it enters the spell's area or ends its turn there. A creature makes this save only once per turn.",
       "document": "srd-2024",
       "level": 2,
       "school": "evocation",
@@ -9700,7 +9741,6 @@
       "damage_types": [
         "lightning",
         "fire",
-        "force",
         "poison",
         "acid",
         "cold"
@@ -9745,9 +9785,9 @@
       "damage_roll": "",
       "damage_types": [],
       "duration": "24 hours",
-      "shape_type": null,
-      "shape_size": null,
-      "shape_size_unit": null,
+      "shape_type": "cube",
+      "shape_size": 100.0,
+      "shape_size_unit": "feet",
       "concentration": false,
       "classes": [
         "srd-2024_wizard"
@@ -9983,9 +10023,7 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
-      "damage_types": [
-        "poison"
-      ],
+      "damage_types": [],
       "duration": "1 hour",
       "shape_type": null,
       "shape_size": null,
@@ -10655,7 +10693,7 @@
       "material_specified": "",
       "material_cost": null,
       "material_consumed": false,
-      "target_count": 1,
+      "target_count": 3,
       "saving_throw_ability": "",
       "attack_roll": true,
       "damage_roll": "2d6",
@@ -11136,7 +11174,7 @@
       "target_count": 1,
       "saving_throw_ability": "",
       "attack_roll": false,
-      "damage_roll": "",
+      "damage_roll": "1d8",
       "damage_types": [
         "force"
       ],
@@ -11258,9 +11296,7 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
-      "damage_types": [
-        "thunder"
-      ],
+      "damage_types": [],
       "duration": "10 minutes",
       "shape_type": "sphere",
       "shape_size": 20,
@@ -11498,7 +11534,15 @@
       "saving_throw_ability": "",
       "attack_roll": true,
       "damage_roll": "1d8",
-      "damage_types": [],
+      "damage_types": [
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "poison",
+        "psychic",
+        "thunder"
+      ],
       "duration": "instantaneous",
       "shape_type": null,
       "shape_size": null,
@@ -11979,9 +12023,7 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
-      "damage_types": [
-        "slashing"
-      ],
+      "damage_types": [],
       "duration": "1 hour",
       "shape_type": null,
       "shape_size": null,
@@ -12023,7 +12065,11 @@
       "attack_roll": false,
       "damage_roll": "2d6",
       "damage_types": [
-        "thunder"
+        "thunder",
+        "acid",
+        "lightning",
+        "bludgeoning",
+        "cold"
       ],
       "duration": "1 minute",
       "shape_type": null,
@@ -12103,7 +12149,14 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
-      "damage_types": [],
+      "damage_types": [
+        "piercing",
+        "acid",
+        "cold",
+        "fire",
+        "lightning",
+        "poison"
+      ],
       "duration": "1 hour",
       "shape_type": null,
       "shape_size": null,
@@ -12226,8 +12279,10 @@
       "target_count": 1,
       "saving_throw_ability": "",
       "attack_roll": false,
-      "damage_roll": "",
-      "damage_types": [],
+      "damage_roll": "10d10",
+      "damage_types": [
+        "necrotic"
+      ],
       "duration": "until dispelled or triggered",
       "shape_type": "sphere",
       "shape_size": 60,
@@ -12346,7 +12401,9 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "1d100",
-      "damage_types": [],
+      "damage_types": [
+        "force"
+      ],
       "duration": "instantaneous",
       "shape_type": null,
       "shape_size": null,
@@ -13153,8 +13210,6 @@
       "attack_roll": false,
       "damage_roll": "10d6",
       "damage_types": [
-        "fire",
-        "psychic",
         "cold"
       ],
       "duration": "10 minutes",
@@ -13194,9 +13249,7 @@
       "saving_throw_ability": "dexterity",
       "attack_roll": false,
       "damage_roll": "",
-      "damage_types": [
-        "psychic"
-      ],
+      "damage_types": [],
       "duration": "10 minutes",
       "shape_type": null,
       "shape_size": null,
@@ -13480,9 +13533,7 @@
       "saving_throw_ability": "",
       "attack_roll": false,
       "damage_roll": "",
-      "damage_types": [
-        "slashing"
-      ],
+      "damage_types": [],
       "duration": "8 hours",
       "shape_type": null,
       "shape_size": null,
