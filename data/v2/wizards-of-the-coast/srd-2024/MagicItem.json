@@ -321,6 +321,32 @@
     "damage_immunities": [],
     "damage_resistances": [],
     "damage_vulnerabilities": [],
+    "desc": "This flavorless, gelatinous bead dissolves on your tongue and provides as much nourishment as 1 day of Rations.",
+    "document": "srd-2024",
+    "hit_dice": null,
+    "hit_points": 0,
+    "name": "Bead of Nourishment",
+    "nonmagical_attack_immunity": false,
+    "nonmagical_attack_resistance": false,
+    "rarity": "common",
+    "requires_attunement": false,
+    "size": "tiny",
+    "weapon": null,
+    "weight": "0.000"
+  },
+  "model": "api_v2.magicitem",
+  "pk": "srd-2024_bead-of-nourishment"
+},
+{
+  "fields": {
+    "armor": null,
+    "armor_class": 0,
+    "armor_detail": "",
+    "category": "wondrous-item",
+    "cost": "0.00",
+    "damage_immunities": [],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
     "desc": "While wearing this belt, your Strength changes to a score granted by the belt. The type of giant determines the score (see the table below). The item has no effect on you if your Strength without the belt is equal to or greater than the belt's score.\n\n| Belt                                    | Str. | Rarity    |\n|-----------------------------------------|------|-----------|\n| Belt of Giant Strength (hill)           | 21   | Rare      |\n| Belt of Giant Strength (frost or stone) | 23   | Very Rare |\n| Belt of Giant Strength (fire)           | 25   | Very Rare |\n| Belt of Giant Strength (cloud)          | 27   | Legendary |\n| Belt of Giant Strength (storm)          | 29   | Legendary |",
     "document": "srd-2024",
     "hit_dice": null,
@@ -960,6 +986,32 @@
   },
   "model": "api_v2.magicitem",
   "pk": "srd-2024_cloak-of-elvenkind"
+},
+{
+  "fields": {
+    "armor": null,
+    "armor_class": 0,
+    "armor_detail": "",
+    "category": "wondrous-item",
+    "cost": "0.00",
+    "damage_immunities": [],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
+    "desc": "This cloak has 3 charges and regains 1d3 expended charges daily at dawn. While wearing the cloak, you can take a Magic action to pull its hood over your head and expend 1 charge to give yourself the Invisible condition for 1 hour. The effect ends early if you pull the hood down (no action required) or cease wearing the cloak.",
+    "document": "srd-2024",
+    "hit_dice": null,
+    "hit_points": 0,
+    "name": "Cloak of Invisibility",
+    "nonmagical_attack_immunity": false,
+    "nonmagical_attack_resistance": false,
+    "rarity": "legendary",
+    "requires_attunement": true,
+    "size": "tiny",
+    "weapon": null,
+    "weight": "0.000"
+  },
+  "model": "api_v2.magicitem",
+  "pk": "srd-2024_cloak-of-invisibility"
 },
 {
   "fields": {
@@ -1640,6 +1692,32 @@
 },
 {
   "fields": {
+    "armor": null,
+    "armor_class": 0,
+    "armor_detail": "",
+    "category": "potion",
+    "cost": "0.00",
+    "damage_immunities": [],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
+    "desc": "When you drink this potion, you are cured of all magical contagions. In addition, the following conditions end on you: Blinded, Deafened, Paralyzed, and Poisoned. The clear, red liquid has tiny bubbles of light in it.",
+    "document": "srd-2024",
+    "hit_dice": null,
+    "hit_points": 0,
+    "name": "Elixir of Health",
+    "nonmagical_attack_immunity": false,
+    "nonmagical_attack_resistance": false,
+    "rarity": "rare",
+    "requires_attunement": false,
+    "size": "tiny",
+    "weapon": null,
+    "weight": "0.000"
+  },
+  "model": "api_v2.magicitem",
+  "pk": "srd-2024_elixir-of-health"
+},
+{
+  "fields": {
     "armor": "srd-2024_chain-mail",
     "armor_class": 0,
     "armor_detail": "",
@@ -2131,6 +2209,32 @@
   },
   "model": "api_v2.magicitem",
   "pk": "srd-2024_gloves-of-swimming-and-climbing"
+},
+{
+  "fields": {
+    "armor": null,
+    "armor_class": 0,
+    "armor_detail": "",
+    "category": "wondrous-item",
+    "cost": "0.00",
+    "damage_immunities": [],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
+    "desc": "These gloves are imperceptible while worn. While wearing them, you gain a +5 bonus to Dexterity (Sleight of Hand) checks.",
+    "document": "srd-2024",
+    "hit_dice": null,
+    "hit_points": 0,
+    "name": "Gloves of Thievery",
+    "nonmagical_attack_immunity": false,
+    "nonmagical_attack_resistance": false,
+    "rarity": "uncommon",
+    "requires_attunement": false,
+    "size": "tiny",
+    "weapon": null,
+    "weight": "0.000"
+  },
+  "model": "api_v2.magicitem",
+  "pk": "srd-2024_gloves-of-thievery"
 },
 {
   "fields": {
@@ -3887,6 +3991,58 @@
     "damage_immunities": [],
     "damage_resistances": [],
     "damage_vulnerabilities": [],
+    "desc": "For 1 minute after you drink this potion, you have Resistance to all damage. This potion's syrupy liquid looks like liquefied iron.",
+    "document": "srd-2024",
+    "hit_dice": null,
+    "hit_points": 0,
+    "name": "Potion of Invulnerability",
+    "nonmagical_attack_immunity": false,
+    "nonmagical_attack_resistance": false,
+    "rarity": "rare",
+    "requires_attunement": false,
+    "size": "tiny",
+    "weapon": null,
+    "weight": "0.000"
+  },
+  "model": "api_v2.magicitem",
+  "pk": "srd-2024_potion-of-invulnerability"
+},
+{
+  "fields": {
+    "armor": null,
+    "armor_class": 0,
+    "armor_detail": "",
+    "category": "potion",
+    "cost": "0.00",
+    "damage_immunities": [],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
+    "desc": "When you drink this potion, your physical age is reduced by 1d6 + 6 years, to a minimum of 13 years. Each time you subsequently drink a Potion of Longevity, there is 10 percent cumulative chance that you instead age by 1d6 + 6 years. Suspended in this amber liquid is a tiny heart that, against all reason, is still beating. These ingredients vanish when the potion is opened.",
+    "document": "srd-2024",
+    "hit_dice": null,
+    "hit_points": 0,
+    "name": "Potion of Longevity",
+    "nonmagical_attack_immunity": false,
+    "nonmagical_attack_resistance": false,
+    "rarity": "very-rare",
+    "requires_attunement": false,
+    "size": "tiny",
+    "weapon": null,
+    "weight": "0.000"
+  },
+  "model": "api_v2.magicitem",
+  "pk": "srd-2024_potion-of-longevity"
+},
+{
+  "fields": {
+    "armor": null,
+    "armor_class": 0,
+    "armor_detail": "",
+    "category": "potion",
+    "cost": "0.00",
+    "damage_immunities": [],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
     "desc": "When you drink this potion, you gain the effect of the Detect Thoughts spell (save DC 13) for 10 minutes (no Concentration required). This potion's dense, purple liquid has an ovoid cloud of pink floating in it.",
     "document": "srd-2024",
     "hit_dice": null,
@@ -3980,6 +4136,32 @@
   },
   "model": "api_v2.magicitem",
   "pk": "srd-2024_potion-of-speed"
+},
+{
+  "fields": {
+    "armor": null,
+    "armor_class": 0,
+    "armor_detail": "",
+    "category": "potion",
+    "cost": "0.00",
+    "damage_immunities": [],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
+    "desc": "When you drink this potion, it removes any Exhaustion levels you have and ends the Poisoned condition on you. For the next 24 hours, you regain the maximum number of Hit Points for any Hit Point Die you spend. This potion's crimson liquid regularly pulses with dull light, calling to mind a heartbeat.",
+    "document": "srd-2024",
+    "hit_dice": null,
+    "hit_points": 0,
+    "name": "Potion of Vitality",
+    "nonmagical_attack_immunity": false,
+    "nonmagical_attack_resistance": false,
+    "rarity": "very-rare",
+    "requires_attunement": false,
+    "size": "tiny",
+    "weapon": null,
+    "weight": "0.000"
+  },
+  "model": "api_v2.magicitem",
+  "pk": "srd-2024_potion-of-vitality"
 },
 {
   "fields": {
@@ -4772,6 +4954,32 @@
     "damage_immunities": [],
     "damage_resistances": [],
     "damage_vulnerabilities": [],
+    "desc": "The rod has 5 charges. While you hold it, you can cast one of the following spells from it: Heal (expends 1 charge) or Resurrection (expends 5 charges).\n\nThe rod regains 1 expended charge daily at dawn. If you expend the last charge, roll 1d20. On a 1, the rod disappears in a harmless burst of radiance.",
+    "document": "srd-2024",
+    "hit_dice": null,
+    "hit_points": 0,
+    "name": "Rod of Resurrection",
+    "nonmagical_attack_immunity": false,
+    "nonmagical_attack_resistance": false,
+    "rarity": "legendary",
+    "requires_attunement": true,
+    "size": "tiny",
+    "weapon": null,
+    "weight": "0.000"
+  },
+  "model": "api_v2.magicitem",
+  "pk": "srd-2024_rod-of-resurrection"
+},
+{
+  "fields": {
+    "armor": null,
+    "armor_class": 0,
+    "armor_detail": "",
+    "category": "rod",
+    "cost": "0.00",
+    "damage_immunities": [],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
     "desc": "You can take a Magic action to present the rod and command obedience from each creature of your choice that you can see within 120 feet of yourself. Each target must succeed on a DC 15 Wisdom saving throw or have the Charmed condition for 8 hours. While Charmed in this way, the creature regards you as its trusted leader. If harmed by you or your allies or commanded to do something contrary to its nature, a target ceases to be Charmed in this way. Once used, this property can't be used again until the next dawn.",
     "document": "srd-2024",
     "hit_dice": null,
@@ -4917,6 +5125,32 @@
   },
   "model": "api_v2.magicitem",
   "pk": "srd-2024_scimitar-of-speed"
+},
+{
+  "fields": {
+    "armor": null,
+    "armor_class": 0,
+    "armor_detail": "",
+    "category": "wondrous-item",
+    "cost": "0.00",
+    "damage_immunities": [],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
+    "desc": "Sending Stones come in pairs, with each stone carved to match the other so the pairing is easily recognized. While you touch one stone, you can cast Sending from it. The target is the bearer of the other stone. If no creature bears the other stone, you know that fact as soon as you use the stone, and you don't cast the spell.\n\nOnce Sending is cast using either stone, the stones can't be used again until the next dawn. If one of the stones in a pair is destroyed, the other one becomes nonmagical.",
+    "document": "srd-2024",
+    "hit_dice": null,
+    "hit_points": 0,
+    "name": "Sending Stones",
+    "nonmagical_attack_immunity": false,
+    "nonmagical_attack_resistance": false,
+    "rarity": "uncommon",
+    "requires_attunement": false,
+    "size": "tiny",
+    "weapon": null,
+    "weight": "0.000"
+  },
+  "model": "api_v2.magicitem",
+  "pk": "srd-2024_sending-stones"
 },
 {
   "fields": {
